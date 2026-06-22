@@ -6,9 +6,7 @@ const About = () => {
       <div className="about-me">
         <h3 className="title">About Me</h3>
         <p className="para">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic quis
-          dolores numquam iusto Ratione earum ducimus autem id iure pariatur
-          dolorum quae maiores.
+          I am a B.Tech Computer Science Engineering student at Amity University Chhattisgarh (Expected Graduation: 2028) with a deep interest in Artificial Intelligence, Data Analytics, Cloud Computing, and Frontend Development. Recognized as a Google Cloud Arcade Champion 2025 and Smart India Hackathon (SIH) 2025 Qualifier, I enjoy building data-driven solutions and cloud workflows to solve real-world problems.
         </p>
       </div>
     </div>

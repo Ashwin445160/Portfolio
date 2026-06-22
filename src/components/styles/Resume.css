@@ -1,0 +1,270 @@
+.resume-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  height: auto;
+  margin: auto;
+  margin-bottom: 150px;
+  padding: 120px 0px;
+}
+
+.resume-section > h2 {
+  font-size: 70px;
+  line-height: 70px;
+  font-weight: 400;
+  text-align: center;
+  background: linear-gradient(0deg, #7f40ff, #ffffff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  margin-top: 50px;
+  margin-bottom: 70px;
+}
+
+.resume-container {
+  width: 100%;
+  max-width: 1000px;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+/* ── Individual resume block ── */
+.resume-block {
+  position: relative;
+  padding: 35px 40px;
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+    rgba(127, 64, 255, 0.06) 0%,
+    rgba(194, 164, 255, 0.04) 50%,
+    rgba(11, 8, 12, 0.8) 100%
+  );
+  border: 1px solid rgba(194, 164, 255, 0.1);
+  backdrop-filter: blur(12px);
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.resume-block:hover {
+  border-color: rgba(194, 164, 255, 0.25);
+  box-shadow: 0 0 30px rgba(127, 64, 255, 0.08);
+}
+
+.resume-block-title {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accentColor);
+  margin: 0 0 25px 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(194, 164, 255, 0.15);
+}
+
+/* ── Summary paragraph ── */
+.resume-summary {
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: #d1cdd5;
+  margin: 0;
+}
+
+/* ── Education row ── */
+.resume-edu-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+}
+
+.resume-edu-row h4 {
+  font-size: 22px;
+  font-weight: 500;
+  margin: 0;
+  color: #fff;
+}
+
+.resume-edu-row h5 {
+  font-size: 16px;
+  font-weight: 400;
+  margin: 5px 0 0 0;
+  color: var(--accentColor);
+}
+
+.resume-edu-row span {
+  font-size: 15px;
+  font-weight: 400;
+  color: #9e96a5;
+  white-space: nowrap;
+}
+
+/* ── Skills grid ── */
+.resume-skills-grid {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 14px 30px;
+  align-items: baseline;
+}
+
+.resume-skill-label {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--accentColor);
+  white-space: nowrap;
+}
+
+.resume-skill-value {
+  font-size: 16px;
+  font-weight: 300;
+  color: #d1cdd5;
+}
+
+/* ── Project cards ── */
+.resume-project {
+  margin-bottom: 25px;
+}
+
+.resume-project:last-child {
+  margin-bottom: 0;
+}
+
+.resume-project h4 {
+  font-size: 20px;
+  font-weight: 500;
+  margin: 0 0 8px 0;
+  color: #fff;
+}
+
+.resume-project p {
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.65;
+  color: #b8b0be;
+  margin: 0;
+  padding-left: 16px;
+  border-left: 2px solid rgba(127, 64, 255, 0.3);
+}
+
+/* ── List items (certifications, achievements) ── */
+.resume-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.resume-list li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 16px;
+  font-weight: 300;
+  color: #d1cdd5;
+  line-height: 1.55;
+}
+
+.resume-list li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: var(--accentColor);
+  font-size: 16px;
+}
+
+/* ── Download button ── */
+.resume-download-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.resume-download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 36px;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(135deg, #7f40ff 0%, #aa42ff 100%);
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.resume-download-btn:hover {
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(127, 64, 255, 0.35);
+}
+
+.resume-download-btn svg {
+  font-size: 20px;
+}
+
+/* ── Responsive ── */
+@media only screen and (max-width: 1400px) {
+  .resume-section > h2 {
+    font-size: 50px;
+    line-height: 50px;
+  }
+}
+
+@media only screen and (max-width: 900px) {
+  .resume-section {
+    padding: 70px 0px;
+    margin-bottom: 80px;
+  }
+
+  .resume-edu-row {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .resume-skills-grid {
+    grid-template-columns: 1fr;
+    gap: 6px 0;
+  }
+
+  .resume-skill-label {
+    margin-top: 10px;
+  }
+
+  .resume-block {
+    padding: 25px 22px;
+  }
+}
+
+@media only screen and (max-width: 600px) {
+  .resume-section > h2 {
+    font-size: 40px;
+    line-height: 40px;
+    margin-top: 0;
+  }
+
+  .resume-container {
+    gap: 35px;
+  }
+
+  .resume-block-title {
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+
+  .resume-edu-row h4 {
+    font-size: 18px;
+  }
+
+  .resume-project h4 {
+    font-size: 17px;
+  }
+}
