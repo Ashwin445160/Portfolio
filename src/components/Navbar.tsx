@@ -6,55 +6,11 @@ import "./styles/Navbar.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export let smoother: {
-  paused: (state?: boolean) => boolean | void;
-  scrollTop: (val?: number) => number | void;
-  scrollTo: (target: any, smooth?: boolean, position?: string) => void;
-};
-
 const Navbar = () => {
   useEffect(() => {
-    let isPaused = true;
     document.body.style.overflowY = "hidden"; // Start paused
 
-    smoother = {
-      paused: (state?: boolean) => {
-        if (state !== undefined) {
-          isPaused = state;
-          if (state) {
-            document.body.style.overflowY = "hidden";
-          } else {
-            document.body.style.overflowY = "auto";
-          }
-        } else {
-          return isPaused;
-        }
-      },
-      scrollTop: (val?: number) => {
-        if (val !== undefined) {
-          window.scrollTo({ top: val });
-        } else {
-          return window.scrollY;
-        }
-      },
-      scrollTo: (target: any, smooth?: boolean, _position?: string) => {
-        if (typeof target === "number") {
-          window.scrollTo({ top: target, behavior: smooth ? "smooth" : "auto" });
-          return;
-        }
-        let targetEl: HTMLElement | null = null;
-        if (typeof target === "string") {
-          targetEl = document.querySelector(target);
-        } else if (target instanceof HTMLElement) {
-          targetEl = target;
-        }
-        if (targetEl) {
-          targetEl.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
-        }
-      },
-    };
-
-    smoother.scrollTop(0);
+    window.scrollTo({ top: 0 });
 
     let links = document.querySelectorAll(".header ul a");
     links.forEach((elem) => {
@@ -65,7 +21,10 @@ const Navbar = () => {
           let elem = e.currentTarget as HTMLAnchorElement;
           let section = elem.getAttribute("data-href");
           if (section) {
-            smoother.scrollTo(section, true, "top top");
+            const targetEl = document.querySelector(section);
+            if (targetEl) {
+              targetEl.scrollIntoView({ behavior: "smooth" });
+            }
           }
         }
       });
