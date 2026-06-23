@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import HoverLinks from "./HoverLinks";
 import { gsap } from "gsap";
-import Lenis from "lenis";
 import "./styles/Navbar.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -15,33 +14,17 @@ export let smoother: {
 
 const Navbar = () => {
   useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.5,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: "vertical",
-      gestureOrientation: "vertical",
-      smoothWheel: true,
-    });
-
-    lenis.on("scroll", ScrollTrigger.update);
-
-    const rafHandler = (time: number) => {
-      lenis.raf(time * 1000);
-    };
-    gsap.ticker.add(rafHandler);
-    gsap.ticker.lagSmoothing(0);
-
     let isPaused = true;
-    lenis.stop(); // Start paused
+    document.body.style.overflowY = "hidden"; // Start paused
 
     smoother = {
       paused: (state?: boolean) => {
         if (state !== undefined) {
           isPaused = state;
           if (state) {
-            lenis.stop();
+            document.body.style.overflowY = "hidden";
           } else {
-            lenis.start();
+            document.body.style.overflowY = "auto";
           }
         } else {
           return isPaused;
@@ -49,13 +32,25 @@ const Navbar = () => {
       },
       scrollTop: (val?: number) => {
         if (val !== undefined) {
-          lenis.scrollTo(val, { immediate: true });
+          window.scrollTo({ top: val });
         } else {
-          return lenis.scroll;
+          return window.scrollY;
         }
       },
       scrollTo: (target: any, smooth?: boolean, _position?: string) => {
-        lenis.scrollTo(target, { immediate: !smooth });
+        if (typeof target === "number") {
+          window.scrollTo({ top: target, behavior: smooth ? "smooth" : "auto" });
+          return;
+        }
+        let targetEl: HTMLElement | null = null;
+        if (typeof target === "string") {
+          targetEl = document.querySelector(target);
+        } else if (target instanceof HTMLElement) {
+          targetEl = target;
+        }
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+        }
       },
     };
 
@@ -82,8 +77,7 @@ const Navbar = () => {
     window.addEventListener("resize", resizeHandler);
 
     return () => {
-      gsap.ticker.remove(rafHandler);
-      lenis.destroy();
+      document.body.style.overflowY = "auto";
       window.removeEventListener("resize", resizeHandler);
     };
   }, []);
