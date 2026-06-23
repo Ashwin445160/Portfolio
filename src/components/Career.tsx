@@ -45,7 +45,7 @@ const Career = () => {
               <h3>NOW</h3>
             </div>
             <p>
-              Qualified for the prestigious Smart India Hackathon (SIH) 2025. Actively developing data-driven AI and web applications, participating in tech challenges, and building a professional network of 500+ LinkedIn connections.
+              Qualified for the prestigious Smart India Hackathon (SIH) 2025. Actively developing data-driven AI and web applications, participating in tech challenges, and building a professional network of over 5000+ LinkedIn connections.
             </p>
           </div>
         </div>

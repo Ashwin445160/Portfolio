@@ -29,7 +29,7 @@ const Resume = () => {
               <h4>Amity University Chhattisgarh</h4>
               <h5>Bachelor of Technology — Computer Science Engineering</h5>
             </div>
-            <span>Expected Graduation: 2027</span>
+            <span>Expected Graduation: 2028</span>
           </div>
         </div>
 
@@ -38,13 +38,16 @@ const Resume = () => {
           <h3 className="resume-block-title">Technical Skills</h3>
           <div className="resume-skills-grid">
             <span className="resume-skill-label">Languages</span>
-            <span className="resume-skill-value">Python, C++, SQL</span>
+            <span className="resume-skill-value">Python, SQL, C++</span>
 
-            <span className="resume-skill-label">Web Development</span>
-            <span className="resume-skill-value">HTML, CSS, JavaScript</span>
+            <span className="resume-skill-label">Data Analytics</span>
+            <span className="resume-skill-value">Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn</span>
+
+            <span className="resume-skill-label">Visualization</span>
+            <span className="resume-skill-value">Power BI, Microsoft Excel, Google Sheets</span>
 
             <span className="resume-skill-label">Database</span>
-            <span className="resume-skill-value">MySQL</span>
+            <span className="resume-skill-value">MySQL, Google BigQuery</span>
 
             <span className="resume-skill-label">Cloud Platforms</span>
             <span className="resume-skill-value">
@@ -54,7 +57,7 @@ const Resume = () => {
 
             <span className="resume-skill-label">Tools</span>
             <span className="resume-skill-value">
-              Git, GitHub, Docker, VS Code
+              Git, GitHub, Jupyter Notebook, VS Code, Docker
             </span>
 
             <span className="resume-skill-label">Core CS</span>
@@ -123,7 +126,10 @@ const Resume = () => {
               initiatives
             </li>
             <li>
-              Built a professional network of 500+ LinkedIn connections
+              Built a professional network of over 5000+ LinkedIn connections
+            </li>
+            <li>
+              Campus Ambassador of GeeksforGeeks (GfG)
             </li>
           </ul>
         </div>
